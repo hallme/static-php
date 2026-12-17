@@ -84,6 +84,10 @@ if [[ "$php_version" == 8.0 || "$php_version" == 8.0.* ]]; then
     export SPC_CMD_PREFIX_PHP_BUILDCONF="bash \"$repo_dir/scripts/php80-macos-buildconf.sh\""
   fi
 fi
+if [[ "$php_version" == 8.6 || "$php_version" == 8.6.* ]]; then
+  # Released APCu still passes the parameter removed from PHP 8.6's php_verror.
+  export SPC_CMD_PREFIX_PHP_BUILDCONF="bash \"$repo_dir/scripts/php86-buildconf.sh\""
+fi
 if [[ "$build_os" == macos && "$php_version" =~ ^8\.[0-3](\.|$) ]]; then
   # Older PHP's configure probe links -lpq without its static dependencies.
   spc_extra_php_vars="$spc_extra_php_vars ac_cv_lib_pq_PQlibVersion=yes"

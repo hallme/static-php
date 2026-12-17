@@ -3,3 +3,7 @@ extensions: apcu,bcmath,bz2,calendar,ctype,curl,dom,exif,fileinfo,filter,gd,gmp,
 sapi:
   - cli
   - fpm
+# OpenSSL 4 breaks PHP 8.0/8.1 and lets curl find host engine headers on Intel Macs.
+download-options:
+  custom-url:
+    - openssl:https://github.com/openssl/openssl/releases/download/openssl-3.5.10/openssl-3.5.10.tar.gz

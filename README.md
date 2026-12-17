@@ -14,7 +14,9 @@ The server deployment sends one `multipart/form-data` HTTP POST per binary. Each
 Each uploaded file is named by the exact built PHP version, SAPI, and platform, for example `php-8.5.8-cli-linux-x86_64` and `php-8.5.8-fpm-linux-x86_64`. CLI and FPM are stored as separate GitHub Actions artifacts. The deploy job uploads each available binary to the server, even when another matrix build fails. Upload requests retry transient failures up to three times.
 
 
-Local builds use the same [`scripts/build.sh`](scripts/build.sh) as CI. PHP 8.0 excludes Protobuf; PHP 8.1–8.5 include every extension in `craft.yml`.
+Local builds use the same [`scripts/build.sh`](scripts/build.sh) as CI. PHP 8.0 excludes Protobuf; PHP 8.1–8.6 include every extension in `craft.yml`. PHP 8.6 applies a compatibility patch to APCu's error-reporting wrapper before PHP's build configuration is generated.
+
+All builds use OpenSSL 3.5.10 through the source override in `craft.yml`. OpenSSL 4 removed APIs used by PHP 8.0 and 8.1. On Intel Macs, curl also picked up Homebrew's old `openssl/engine.h` while linking against OpenSSL 4, causing missing `ENGINE_*` symbols. Using OpenSSL 3.5 supplies the compatible headers and library together. Update the pinned patch release in `craft.yml` when adopting OpenSSL updates.
 
 For Linux builds, install Docker and build the Ubuntu 24.04 builder once:
 
@@ -47,5 +49,7 @@ tail -f .build/8.0-linux-x86_64/console.log
 ```
 
 Set `SPC_REFRESH=1` to replace the cached StaticPHP executable with the latest stable release, or `SKIP_DOCTOR=1` to skip the environment check on a prepared machine. Pass these into Docker with `-e SPC_REFRESH=1` or `-e SKIP_DOCTOR=1` before the image name. `SPC_URL` can select a specific executable URL. By default, local runs keep the downloaded executable until explicitly refreshed; fresh CI workspaces download the latest stable release, resolved from `LATEST_VERSION.txt` without pinning a version.
+
+When retrying a local workspace that already built OpenSSL 4, remove its `source/` and `buildroot/` directories before rebuilding so dependencies and CMake probes use the pinned OpenSSL version. Fresh CI jobs need no cleanup.
 
 FPM requires a `php-fpm.conf` when started; pass its path with `-y /path/to/php-fpm.conf`.
