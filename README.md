@@ -46,6 +46,6 @@ For example, follow a Linux build from another terminal:
 tail -f .build/8.0-linux-x86_64/console.log
 ```
 
-Set `SPC_REFRESH=1` to replace the cached StaticPHP executable with the current nightly, or `SKIP_DOCTOR=1` to skip the environment check on a prepared machine. Pass these into Docker with `-e SPC_REFRESH=1` or `-e SKIP_DOCTOR=1` before the image name. `SPC_URL` can select a specific executable URL. By default, local runs keep the downloaded executable until explicitly refreshed; fresh CI workspaces download the nightly.
+Set `SPC_REFRESH=1` to replace the cached StaticPHP executable with the latest stable release, or `SKIP_DOCTOR=1` to skip the environment check on a prepared machine. Pass these into Docker with `-e SPC_REFRESH=1` or `-e SKIP_DOCTOR=1` before the image name. `SPC_URL` can select a specific executable URL. By default, local runs keep the downloaded executable until explicitly refreshed; fresh CI workspaces download the latest stable release, resolved from `LATEST_VERSION.txt` without pinning a version.
 
 FPM requires a `php-fpm.conf` when started; pass its path with `-y /path/to/php-fpm.conf`.

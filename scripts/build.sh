@@ -30,8 +30,14 @@ echo "Logs: $build_dir/log and $build_dir/console.log"
 # Keep downloaded tools, sources, and compiled dependencies between local runs.
 spc_bin="${SPC_BIN:-$build_dir/spc}"
 if [[ ! -x "$spc_bin" || "${SPC_REFRESH:-0}" == 1 ]]; then
+  spc_url="${SPC_URL:-}"
+  if [[ -z "$spc_url" ]]; then
+    spc_version="$(curl --fail --location --silent --show-error \
+      https://dl.static-php.dev/v3/spc-bin/LATEST_VERSION.txt)"
+    spc_url="https://dl.static-php.dev/v3/spc-bin/$spc_version/spc-$platform"
+  fi
   curl --fail --location --silent --show-error \
-    "${SPC_URL:-https://dl.static-php.dev/v3/spc-bin/nightly/spc-$platform}" \
+    "$spc_url" \
     --output "$spc_bin.download"
   chmod +x "$spc_bin.download"
   mv "$spc_bin.download" "$spc_bin"
