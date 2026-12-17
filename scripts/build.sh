@@ -3,7 +3,7 @@ set -euo pipefail
 
 repo_dir="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 php_version="${1:-8.0}"
-if [[ ! "$php_version" =~ ^8\.[0-5](\.[0-9]+)?$ ]]; then
+if [[ ! "$php_version" =~ ^8\.[0-6](\.[0-9]+)?$ ]]; then
   echo "Usage: bash scripts/build.sh <PHP version, e.g. 8.0 or 8.5.8>" >&2
   exit 2
 fi

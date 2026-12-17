@@ -1,6 +1,6 @@
 # Static PHP builds
 
-This repository builds PHP 8.0 through 8.5 CLI and FPM binaries with the extensions in [`craft.yml`](craft.yml) for Linux x86_64 and arm64, and macOS Intel and Apple Silicon. Both SAPIs share the dependency build in each version/platform job. PHP 8.0 is an experimental best-effort build because StaticPHP v3 does not list it as a supported version; its failures will not block publishing successful builds. GitHub Actions builds and publishes successful binaries to the configured server only when the workflow is started manually. Branch and tag pushes do not trigger builds.
+This repository builds PHP 8.0 through 8.6 CLI and FPM binaries with the extensions in [`craft.yml`](craft.yml) for Linux x86_64 and arm64, and macOS Intel and Apple Silicon. Both SAPIs share the dependency build in each version/platform job. PHP 8.0 is an experimental best-effort build because StaticPHP v3 does not list it as a supported version; its failures will not block publishing successful builds. GitHub Actions builds and publishes successful binaries to the configured server only when the workflow is started manually. Branch and tag pushes do not trigger builds.
 
 To rebuild specific binaries, open **Actions → Build and deploy PHP binaries → Run workflow** and choose a PHP version and platform. For example, choose PHP `8.0` and platform `macos-x86_64` to build and deploy only the PHP 8.0 Intel Mac CLI and FPM binaries. Choose `all` for either input to include every version or platform.
 

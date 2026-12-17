@@ -16,6 +16,7 @@ on:
           - "8.3"
           - "8.4"
           - "8.5"
+          - "8.6"
       platform:
         description: OS and CPU architecture to build
         type: choice
@@ -37,7 +38,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        php-version: ${{ fromJSON(inputs.php_version != '' && inputs.php_version != 'all' && format('["{0}"]', inputs.php_version) || '["8.0","8.1","8.2","8.3","8.4","8.5"]') }}
+        php-version: ${{ fromJSON(inputs.php_version != '' && inputs.php_version != 'all' && format('["{0}"]', inputs.php_version) || '["8.0","8.1","8.2","8.3","8.4","8.5","8.6"]') }}
         platform: ${{ fromJSON(inputs.platform != '' && inputs.platform != 'all' && format('["{0}"]', inputs.platform) || '["linux-x86_64","linux-aarch64","macos-x86_64","macos-aarch64"]') }}
     runs-on: ${{ matrix.platform == 'linux-x86_64' && 'ubuntu-24.04' || matrix.platform == 'linux-aarch64' && 'ubuntu-24.04-arm' || matrix.platform == 'macos-x86_64' && 'macos-15-intel' || 'macos-15' }}
     continue-on-error: ${{ matrix.php-version == '8.0' }}
